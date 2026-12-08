@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The series belongs to $\\mathbb{Q}[[x]]$ and is normalized by $A(0)=0$ and $[x]A(x)=1$.",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A\\bigl(x^2+2x^3+2A(x)^2\\bigr)=3A(x)^2.",
+      "id": "composition",
+      "lean_fragment": "A.subst (X ^ 2 + 2 * X ^ 3 + 2 * A ^ 2) = 3 * A ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that a normalized rational formal power series satisfying this equation exists and that, for every such series $A$ and all positive integers $n$ and $k$",
+      "id": "existence-and-indices",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, hannaA389474IsGF A) ∧\n    ∀ (A : PowerSeries ℚ), hannaA389474IsGF A →\n      ∀ (n k : ℕ), 1 ≤ n → 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[x^n]\\bigl(A(x)^{3k}-A(x^3)^k\\bigr)\\equiv 0\\pmod{3}.",
+      "id": "power-congruence",
+      "lean_fragment": "∃ m : ℤ, coeff n (A ^ (3 * k) - (A.subst (X ^ 3)) ^ k) =\n          (3 : ℚ) * (m : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e10cb244f5ec41bcca9836c540a77f30a037e68",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition includes existence of the normalized series and the divisibility for every positive coefficient degree and exponent parameter.",
+      "credit": "Paul D. Hanna added Formula (4) in OEIS A389474 revision 7 on October 25, 2025. It appears in published revision 11. TrureTuring issue #21671 gives a written settlement and the pinned FormulaFour.resultFour gives the full Lean proof.",
+      "motivation": "Hanna asks which congruence holds between the coefficients of two powers of the A389474 generating series after cubic substitution.",
+      "statement": "The ordinary generating series of OEIS A389474 is $A(x)=\\sum_{n\\geq 1}a(n)x^n=x+x^2+4x^3+14x^4+104x^5+\\cdots$. Its defining equation is\n$$\nA\\bigl(x^2+2x^3+2A(x)^2\\bigr)=3A(x)^2.\n$$\n\nShow that a normalized rational formal power series satisfying this equation exists and that, for every such series $A$ and all positive integers $n$ and $k$,\n$$\n[x^n]\\bigl(A(x)^{3k}-A(x^3)^k\\bigr)\\equiv 0\\pmod{3}.\n$$\nHere the congruence means that the displayed coefficient equals $3m$ for some $m\\in\\mathbb{Z}$.",
+      "title": "Hanna’s power congruence modulo 3 for OEIS A389474, Formula (4)"
+    },
+    "zh": {
+      "contribution": "冻结命题断言正规化级数存在，并对每个正规化解及所有正整数 n、k 给出原式的模 3 同余。",
+      "credit": "Paul D. Hanna 于 2025 年 10 月 25 日在 OEIS A389474 第 7 版增录公式 (4)，见发布版第 11 版。后续书面解答见 TrureTuring #21671，完整 Lean 证明见固定版本的 FormulaFour.resultFour。",
+      "motivation": "Hanna 在 OEIS A389474 的公式 (4) 中比较生成级数的第 3k 次幂与三次代换后的第 k 次幂在各正次数项的系数。",
+      "statement": "OEIS A389474 的普通生成级数为 $A(x)=\\sum_{n\\geq 1}a(n)x^n=x+x^2+4x^3+14x^4+104x^5+\\cdots$，其定义方程为\n$$\nA\\bigl(x^2+2x^3+2A(x)^2\\bigr)=3A(x)^2.\n$$\n\n证明存在满足该方程的正规化有理系数形式幂级数，且对每一个这样的级数 $A$ 及所有正整数 $n$ 和 $k$，都有\n$$\n[x^n]\\bigl(A(x)^{3k}-A(x^3)^k\\bigr)\\equiv 0\\pmod{3}.\n$$\n这里的同余意指所示系数等于某个整数 $m\\in\\mathbb{Z}$ 的三倍，即 $3m$。",
+      "title": "OEIS A389474 公式 (4) 中 Hanna 的模 3 幂同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084911-561B-hanna-a389474-formula-four",
+  "review_scope": {
+    "boundary_cases": "The constant term of each inner series is zero, so both substitutions are well-defined. Degree one and exponent parameter one are included. The stated range starts at one for each index.",
+    "correspondence": {
+      "conclusion": "The degree-n coefficient of A(x)^(3k) minus A(x^3)^k is exactly three times an integer. The normalized series exists.",
+      "correspondence": "Coefficient extraction is additive, so it gives the same difference when applied before or after subtraction. The triangular recursion and rational uniqueness identify the source series, and the integral construction supplies its existence.",
+      "definitions": "A is the ordinary generating series with zero constant coefficient and linear coefficient one. PowerSeries.subst takes the indicated inner series and performs formal composition.",
+      "hypotheses": "Each A satisfies the stated A389474 composition equation in Q[[x]]. Both n and k are natural numbers at least one.",
+      "reviewer": "site-review-UJkWI1ltMZ3cjHgdM294rQfYSbyoK9e4yfiH1BGSMM8",
+      "scope": "Formula (4) covers all n,k at least one for this equation. Formula (3) asks a different modulo-nine question about A(x)^2. A389475 concerns the reversion series and A389472 concerns a separate sequence.",
+      "source_statement": "OEIS A389474 published revision 11, FORMULA (4), with the generating equation in NAME and FORMULA (1), and the normalization from FORMULA, OFFSET and EXAMPLE."
+    },
+    "dependencies": "The frozen target and the complete adapter compile using Lean 4.35.0 and the pinned Mathlib and TrureTuring revisions. The proof constructs the integral series by triangular lifting and uses characteristic-three Frobenius after reduction modulo three.",
+    "domains": "Formal series over the rationals, natural indices n and k, and an integer witness m cast into the rationals.",
+    "nonvacuity": "The existential conjunct and the pinned integral construction supply a normalized solution. The nonzero diagonal coefficient −2 gives uniqueness over Q and identifies every normalized solution with the integral one.",
+    "preparer": "site-publication-1e10cb244f5ec41bcca9836c540a77f30a037e68",
+    "reviewer": "site-review-UJkWI1ltMZ3cjHgdM294rQfYSbyoK9e4yfiH1BGSMM8",
+    "source_sha256": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5",
+    "target_digest": "5bafdac07a0ebf42a2fc02f685a19a2fc4795edcf98937c54a1c2081cc775295"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A389474, published revision 11 (26 October 2025), FORMULA (%F), item (4). The generating equation is in NAME (%N) and FORMULA (1). The offset and initial coefficients are in %O, %S and EXAMPLE (%e).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed Formula (4) in OEIS A389474. TrureTuring issue #21671 records a written argument. The TrureTuring repository proves existence and the full power congruence in D5.S1.Recurrence.Invariants.HannaCompositionSquareModNine.FormulaFour.resultFour at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+    "revision": "1e10cb244f5ec41bcca9836c540a77f30a037e68",
+    "sha256": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5"
+  },
+  "source_digest": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5",
+  "sources": {
+    "README.md": {
+      "sha256": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- The normalization and generating equation of OEIS A389474. -/\ndef hannaA389474IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    A.subst (X ^ 2 + 2 * X ^ 3 + 2 * A ^ 2) = 3 * A ^ 2\n\n/-- OEIS A389474, FORMULA (4), including existence of the normalized series. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA389474IsGF A) ∧\n    ∀ (A : PowerSeries ℚ), hannaA389474IsGF A →\n      ∀ (n k : ℕ), 1 ≤ n → 1 ≤ k →\n        ∃ m : ℤ, coeff n (A ^ (3 * k) - (A.subst (X ^ 3)) ^ k) =\n          (3 : ℚ) * (m : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "5bafdac07a0ebf42a2fc02f685a19a2fc4795edcf98937c54a1c2081cc775295"
+  },
+  "target_id": "proposition"
+}

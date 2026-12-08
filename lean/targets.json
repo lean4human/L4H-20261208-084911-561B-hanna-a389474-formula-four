@@ -24,6 +24,30 @@
           "value": "对每个正整数 $k$，这条猜想比较该级数的第 $3k$ 次幂与代入 $x\\mapsto x^3$ 后的第 $k$ 次幂，断言对应的正次数项系数模 3 同余。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant term of each inner series is zero, so both substitutions are well-defined. Degree one and exponent parameter one are included. The stated range starts at one for each index.",
+        "correspondence": {
+          "conclusion": "The degree-n coefficient of A(x)^(3k) minus A(x^3)^k is exactly three times an integer. The normalized series exists.",
+          "correspondence": "Coefficient extraction is additive, so it gives the same difference when applied before or after subtraction. The triangular recursion and rational uniqueness identify the source series, and the integral construction supplies its existence.",
+          "definitions": "A is the ordinary generating series with zero constant coefficient and linear coefficient one. PowerSeries.subst takes the indicated inner series and performs formal composition.",
+          "hypotheses": "Each A satisfies the stated A389474 composition equation in Q[[x]]. Both n and k are natural numbers at least one.",
+          "reviewer": "site-review-UJkWI1ltMZ3cjHgdM294rQfYSbyoK9e4yfiH1BGSMM8",
+          "scope": "Formula (4) covers all n,k at least one for this equation. Formula (3) asks a different modulo-nine question about A(x)^2. A389475 concerns the reversion series and A389472 concerns a separate sequence.",
+          "source_statement": "OEIS A389474 published revision 11, FORMULA (4), with the generating equation in NAME and FORMULA (1), and the normalization from FORMULA, OFFSET and EXAMPLE."
+        },
+        "dependencies": "The frozen target and the complete adapter compile using Lean 4.35.0 and the pinned Mathlib and TrureTuring revisions. The proof constructs the integral series by triangular lifting and uses characteristic-three Frobenius after reduction modulo three.",
+        "domains": "Formal series over the rationals, natural indices n and k, and an integer witness m cast into the rationals.",
+        "evidence": {
+          "audit_sha256": "985957178a41179915cae1f14e45f1a827e09616073dd47220ebf6a5f3bd3095",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00206889581e0a4c89c1659f90abf98a0f9be1fca9105ae19fd90957e50af11f"
+        },
+        "nonvacuity": "The existential conjunct and the pinned integral construction supply a normalized solution. The nonzero diagonal coefficient −2 gives uniqueness over Q and identifies every normalized solution with the integral one.",
+        "preparer": "site-publication-1e10cb244f5ec41bcca9836c540a77f30a037e68",
+        "reviewer": "site-review-UJkWI1ltMZ3cjHgdM294rQfYSbyoK9e4yfiH1BGSMM8",
+        "source_sha256": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5",
+        "target_digest": "5bafdac07a0ebf42a2fc02f685a19a2fc4795edcf98937c54a1c2081cc775295"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "1e10cb244f5ec41bcca9836c540a77f30a037e68",
         "sha256": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bafdac07a0ebf42a2fc02f685a19a2fc4795edcf98937c54a1c2081cc775295"
     }
   }
