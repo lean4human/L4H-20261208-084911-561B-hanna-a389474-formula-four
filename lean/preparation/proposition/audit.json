@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degrees zero and one are both fixed.",
+      "clause": "normalization",
+      "conclusion": "The Lean predicate imposes these exact two coefficients.",
+      "definitions": "A is a rational formal power series. The OEIS expansion starts x+x^2 and has no constant term.",
+      "dependencies": "OEIS A389474 FORMULA, DATA, OFFSET and EXAMPLE.",
+      "hypotheses": "The source expansion fixes constant coefficient zero and coefficient of X equal to one.",
+      "nonvacuity": "The pinned proof constructs a normalized integral series and maps it into Q[[x]].",
+      "quantifiers": "The normalization applies to the existential witness and every universally quantified series.",
+      "scope_and_credit": "These conditions specify Hanna's A389474 generating series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series starts in degree two and formal substitution is defined.",
+      "clause": "composition",
+      "conclusion": "Lean substitution composes A with this inner series.",
+      "definitions": "The inner series is X^2 + 2X^3 + 2A^2 and the right side is 3A^2.",
+      "dependencies": "OEIS A389474 NAME and FORMULA (1), and Mathlib PowerSeries.subst.",
+      "hypotheses": "The normalization implies that the inner series has zero constant coefficient.",
+      "nonvacuity": "The checked triangular construction satisfies the full series equation.",
+      "quantifiers": "The defining equation is an equality of entire power series for each normalized A.",
+      "scope_and_credit": "Formula (2) is an identity using the reversion and supplies context for the related sequence A389475.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pairs with either index equal to one are covered, with the original lower bounds.",
+      "clause": "existence-and-indices",
+      "conclusion": "The target states both series existence and the universally quantified congruence.",
+      "definitions": "hannaA389474IsGF packages normalization and the generating equation.",
+      "dependencies": "OEIS A389474 FORMULA (4) and the normalized solution lemmas in the pinned module.",
+      "hypotheses": "The positivity bounds are 1 ≤ n and 1 ≤ k.",
+      "nonvacuity": "The two conjuncts are proved through the same integral normalized series, which is unique over Q.",
+      "quantifiers": "There exists a normalized rational solution. The conclusion then applies to every such solution and every natural n,k at least one.",
+      "scope_and_credit": "This is Hanna's full Formula (4) for A389474.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both least positive indices are included. The powers and substitution preserve the stated formal-series domains.",
+      "clause": "power-congruence",
+      "conclusion": "The rational coefficient is equal to 3 times the integer m cast into Q.",
+      "definitions": "The expression is the degree-n coefficient of the difference of A raised to 3k and A(X^3) raised to k.",
+      "dependencies": "The pinned resultFour applies integral Frobenius, maps back to Q, and handles all natural indices and power parameters.",
+      "hypotheses": "The normalized A solves the A389474 equation. Formal substitution at X^3 has zero inner constant coefficient.",
+      "nonvacuity": "The proof identifies A with the integral solution and produces m by coefficientwise divisibility.",
+      "quantifiers": "Each admissible A,n,k has its own integer witness m.",
+      "scope_and_credit": "Paul D. Hanna posed the assertion in 2025. The later proof is credited to TrureTuring. A389474 Formula (3) concerns divisibility of square coefficients by nine.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00206889581e0a4c89c1659f90abf98a0f9be1fca9105ae19fd90957e50af11f",
+  "repository": "lean4human/L4H-20261208-084911-561B-hanna-a389474-formula-four",
+  "reviewer_operation": "site-review-UJkWI1ltMZ3cjHgdM294rQfYSbyoK9e4yfiH1BGSMM8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME, FORMULA (1) and displayed expansion fix the equation and normalization. The revision 7 history diff adds the entire Formula (4), and the published revision 11 retains its modulus and both unbounded positive ranges. The target covers normalized existence and the full universal congruence and gives Hanna the original credit. The TrureTuring written and formal settlements are separately cited.",
+  "source_digest": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5",
+  "target_id": "proposition"
+}
