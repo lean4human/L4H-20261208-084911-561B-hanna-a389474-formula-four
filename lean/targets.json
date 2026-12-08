@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-084911-561B-hanna-a389474-formula-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The ordinary generating series of OEIS A389474 is $A(x)=\\sum_{n\\geq 1}a(n)x^n=x+x^2+4x^3+14x^4+104x^5+\\cdots$. Its defining equation is\n$$\nA\\bigl(x^2+2x^3+2A(x)^2\\bigr)=3A(x)^2.\n$$\n\nShow that a normalized rational formal power series satisfying this equation exists and that, for every such series $A$ and all positive integers $n$ and $k$,\n$$\n[x^n]\\bigl(A(x)^{3k}-A(x^3)^k\\bigr)\\equiv 0\\pmod{3}.\n$$\nHere the congruence means that the displayed coefficient equals $3m$ for some $m\\in\\mathbb{Z}$.",
+          "title": "Hanna’s power congruence modulo 3 for OEIS A389474, Formula (4)",
+          "value": "For each positive $k$, the conjecture compares the positive-degree coefficients of the $3k$th power of this series with those of the $k$th power after substituting $x\\mapsto x^3$, modulo three."
+        },
+        "zh": {
+          "statement": "OEIS A389474 的普通生成级数为 $A(x)=\\sum_{n\\geq 1}a(n)x^n=x+x^2+4x^3+14x^4+104x^5+\\cdots$，其定义方程为\n$$\nA\\bigl(x^2+2x^3+2A(x)^2\\bigr)=3A(x)^2.\n$$\n\n证明存在满足该方程的正规化有理系数形式幂级数，且对每一个这样的级数 $A$ 及所有正整数 $n$ 和 $k$，都有\n$$\n[x^n]\\bigl(A(x)^{3k}-A(x^3)^k\\bigr)\\equiv 0\\pmod{3}.\n$$\n这里的同余意指所示系数等于某个整数 $m\\in\\mathbb{Z}$ 的三倍，即 $3m$。",
+          "title": "OEIS A389474 公式 (4) 中 Hanna 的模 3 幂同余猜想",
+          "value": "对每个正整数 $k$，这条猜想比较该级数的第 $3k$ 次幂与代入 $x\\mapsto x^3$ 后的第 $k$ 次幂，断言对应的正次数项系数模 3 同余。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A389474, published revision 11 (26 October 2025), FORMULA (%F), item (4). The generating equation is in NAME (%N) and FORMULA (1). The offset and initial coefficients are in %O, %S and EXAMPLE (%e).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed Formula (4) in OEIS A389474. TrureTuring issue #21671 records a written argument. The TrureTuring repository proves existence and the full power congruence in D5.S1.Recurrence.Invariants.HannaCompositionSquareModNine.FormulaFour.resultFour at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "revision": "1e10cb244f5ec41bcca9836c540a77f30a037e68",
+        "sha256": "0e18bac1bbe5834ce028b7d6de5b7536afd39f75ef61479f137cf78af6a8aac5"
+      },
+      "state": "preparing",
+      "target_digest": "5bafdac07a0ebf42a2fc02f685a19a2fc4795edcf98937c54a1c2081cc775295"
+    }
+  }
 }
